@@ -270,7 +270,7 @@ var PRICE = {
         <button class="btn" type="button" id="copyBrief"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-t="copyBrief">คัดลอกบรีฟ</span></button>
         <a class="btn pri" id="mailBrief" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-t="mailBrief">ส่งบรีฟทางอีเมล</span></a>
       </div>
-      <p class="gm"><a id="gmailBrief" href="#" target="_blank" rel="noopener" data-t="gmail">ใช้ Gmail บนเว็บ? เปิดหน้าเขียนเมลใน Gmail ↗</a></p>
+      <p class="gm"><a id="appMail" href="#" data-t="appMail">ไม่ใช้ Gmail? เปิดด้วยแอปเมลในเครื่อง</a></p>
       <p class="msg" id="msg" aria-live="polite"></p>
       <div class="mailto">
         <div><small data-t="mailAlt">เปิดแอปเมลไม่ได้? วางบรีฟแล้วส่งมาที่</small><b id="mailTxt"></b></div>
@@ -323,7 +323,8 @@ var PRICE = {
       copyBrief: 'คัดลอกบรีฟ', mailBrief: 'ส่งบรีฟทางอีเมล', copied: 'คัดลอกแล้ว',
       copyFail: 'คัดลอกอัตโนมัติไม่ได้ เลือกข้อความในกล่องด้านล่างแล้วคัดลอกเองได้เลย',
       mailOpened: 'กำลังเปิดแอปเมล ถ้าไม่ขึ้น ให้กด "คัดลอกบรีฟ" แล้ววางส่งมาที่อีเมลด้านล่าง',
-      gmail: 'ใช้ Gmail บนเว็บ? เปิดหน้าเขียนเมลใน Gmail ↗',
+      mailBriefG: 'ส่งบรีฟทาง Gmail', appMail: 'ไม่ใช้ Gmail? เปิดด้วยแอปเมลในเครื่อง',
+      gmailOpened: 'กำลังเปิด Gmail ในแท็บใหม่ (ต้องล็อกอิน Gmail ไว้) ถ้าไม่ขึ้น ให้กด "คัดลอกบรีฟ" แล้ววางส่งมาที่อีเมลด้านล่าง',
       mailAlt: 'เปิดแอปเมลไม่ได้? วางบรีฟแล้วส่งมาที่', copyMail: 'คัดลอกอีเมล', preview: 'ดูบรีฟที่จะส่ง',
       bTitle: 'บรีฟสปอนเซอร์ Mitrz.gg', bSubject: 'บรีฟสปอนเซอร์ Mitrz.gg', bPack: 'แพ็ก', bClips: 'คลิป', bUse: 'สิทธิ์ใช้ต่อ',
       bRush: 'งานด่วน (ส่งภายใน 3 วัน)', bYes: 'ใช่', bNo: 'ไม่', bTotal: 'ราคารวม',
@@ -358,7 +359,8 @@ var PRICE = {
       copyBrief: 'Copy brief', mailBrief: 'Email the brief', copied: 'Copied',
       copyFail: "Couldn't copy automatically. Select the text in the box below and copy it.",
       mailOpened: 'Opening your mail app. If nothing opens, use "Copy brief" and paste it into an email to the address below.',
-      gmail: 'Use Gmail on the web? Open the brief in Gmail ↗',
+      mailBriefG: 'Send brief via Gmail', appMail: 'Not using Gmail? Open in your mail app',
+      gmailOpened: 'Opening Gmail in a new tab (you need to be signed in). If nothing opens, use "Copy brief" and paste it into an email to the address below.',
       mailAlt: "Mail app won't open? Paste the brief and send it to", copyMail: 'Copy email', preview: 'See the brief',
       bTitle: 'Sponsorship brief for Mitrz.gg', bSubject: 'Sponsorship brief for Mitrz.gg', bPack: 'Package', bClips: 'Clip', bUse: 'usage rights',
       bRush: 'Rush job (within 3 days)', bYes: 'Yes', bNo: 'No', bTotal: 'Total',
@@ -393,7 +395,8 @@ var PRICE = {
       copyBrief: '复制需求', mailBrief: '通过邮件发送', copied: '已复制',
       copyFail: '无法自动复制，请手动选择下方文本框中的文字复制。',
       mailOpened: '正在打开邮件应用。如果没有打开，请点击“复制需求”，再粘贴发送到下方邮箱。',
-      gmail: '使用网页版 Gmail？在 Gmail 中打开 ↗',
+      mailBriefG: '通过 Gmail 发送', appMail: '不用 Gmail？用本机邮件应用打开',
+      gmailOpened: '正在新标签页中打开 Gmail（需已登录）。如果没有打开，请点击“复制需求”，再粘贴发送到下方邮箱。',
       mailAlt: '无法打开邮件应用？请粘贴需求发送至', copyMail: '复制邮箱', preview: '查看需求内容',
       bTitle: 'Mitrz.gg 赞助需求', bSubject: 'Mitrz.gg 赞助需求', bPack: '套餐', bClips: '视频', bUse: '使用权',
       bRush: '加急（3 天内交付）', bYes: '是', bNo: '否', bTotal: '总价',
@@ -505,8 +508,11 @@ var PRICE = {
     var t = briefText(), d = L(), brand = val('fBrand');
     $('briefTxt').value = t;
     var subject = d.bSubject + (brand ? ' - ' + brand : '');
-    $('mailBrief').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(t.replace(/\n/g, '\r\n'));
-    $('gmailBrief').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(t);
+    var mailto = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(t.replace(/\n/g, '\r\n'));
+    var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(t);
+    // คอม: ปุ่มหลักเปิดหน้าเขียนเมลของ Gmail ในแท็บใหม่ · มือถือ: เปิดแอปเมลในเครื่อง (ส่วนใหญ่คือแอป Gmail)
+    $('mailBrief').href = DESK ? gmail : mailto;
+    $('appMail').href = mailto;
   }
 
   // ---------- คัดลอก ----------
@@ -534,7 +540,8 @@ var PRICE = {
   $('copyMail').addEventListener('click', function () {
     var b = this; copy(EMAIL, function () { flash(b, 'copyMail'); }, function () { var r = document.createRange(); r.selectNodeContents($('mailTxt')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); });
   });
-  $('mailBrief').addEventListener('click', function () { brief(); msg.textContent = L().mailOpened; });
+  $('mailBrief').addEventListener('click', function () { brief(); msg.textContent = DESK ? L().gmailOpened : L().mailOpened; });
+  $('appMail').addEventListener('click', function () { brief(); msg.textContent = L().mailOpened; });
 
   // ---------- ภาษา ----------
   function setLang(l) {
@@ -567,6 +574,8 @@ var PRICE = {
   ['fBrand', 'fGame', 'fMail', 'fMore'].forEach(function (id) { $(id).addEventListener('input', brief); });
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
 
+  var DESK = matchMedia('(pointer: fine)').matches;
+  if (DESK) { var mb = $('mailBrief'); mb.target = '_blank'; mb.rel = 'noopener'; mb.querySelector('span').dataset.t = 'mailBriefG'; }
   $('mailTxt').textContent = EMAIL;
   $('yr').textContent = new Date().getFullYear();
 
