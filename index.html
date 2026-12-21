@@ -151,7 +151,7 @@ var LINKS = {
   });
 
   var mail = document.getElementById('mail');
-  mail.textContent = LINKS.email; mail.href = 'mailto:' + LINKS.email;
+  mail.textContent = LINKS.email; mail.href = matchMedia('(pointer: coarse)').matches ? 'mailto:' + LINKS.email : 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(LINKS.email); mail.target = '_blank'; mail.rel = 'noopener';
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   var btn = document.getElementById('copy'), timer;
